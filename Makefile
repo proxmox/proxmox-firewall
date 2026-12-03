@@ -71,3 +71,8 @@ clean:
 upload: UPLOAD_DIST ?= $(DEB_DISTRIBUTION)
 upload: $(DEB) $(DBG_DEB)
 	tar cf - $(DEB) $(DBG_DEB) | ssh -X repoman@repo.proxmox.com -- upload --product pve --dist $(UPLOAD_DIST) --arch $(DEB_HOST_ARCH)
+
+.PHONY: upload-dsc
+upload-dsc: UPLOAD_DIST ?= $(DEB_DISTRIBUTION)
+upload-dsc: $(DSC)
+	dcmd tar cf - $(DSC) | ssh repoman@repo.proxmox.com -- upload --type dsc --product pve --dist $(UPLOAD_DIST)
